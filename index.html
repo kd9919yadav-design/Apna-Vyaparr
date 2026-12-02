@@ -483,7 +483,11 @@ expData=expData.filter(x=>!(x.bill&&x.date.slice(0,7)===ym));
 if(rent>0)expData.push({date:today(),type:"Shop Rent",amount:rent,bill:true});
 if(el>0)expData.push({date:today(),type:"Electricity",amount:el,bill:true});
 if(sal>0)expData.push({date:today(),type:"Employee Salary",amount:sal,bill:true});
-saveData("expenses",expData);render();
+saveData("expenses",expData);render();if (newEntries.length > 0) {
+  const { error } = await supabase.from('expenses').insert(newEntries);
+  if (error) console.error('Supabase expenses insert error:', error);
+  }
+  
 });
 $("repDate").value=today();$("repDate").addEventListener("change",renderRepDay);
 $("stockList").addEventListener("click",e=>{
